@@ -6,25 +6,19 @@
 </head>
 <body>
     <h1>Usuários</h1>
-
+         
     <?php if (empty($usuarios)): ?>
         <p>Nenhum usuário cadastrado.</p>
     <?php else: ?>
-        <table border="1" cellpadding="6">
-            <tr>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Perfil</th>
-            </tr>
-            <?php foreach ($usuarios as $u): ?>
-                <tr>
-                   
-                    <td><?= htmlspecialchars($u->getNome()) ?></td>
-                    <td><?= htmlspecialchars($u->getEmail()) ?></td>
-                    <td><?= htmlspecialchars($u->getPerfil()) ?></td>
-                </tr>
+      
+            <?php foreach ($usuarios as $u): ?><br>
+                    
+                    <label><strong>Nome: </strong><?= htmlspecialchars($u->getNome())?>
+                    <label for="email"><strong>E-mail: </strong></label><?= htmlspecialchars($u->getEmail()) ?>
+                    <label for="tipo"><strong>Tipo: </strong></label><?= htmlspecialchars($u->getPerfil()) ?>
+                
             <?php endforeach; ?>
-        </table>
+        
     <?php endif; ?>
 </body>
 </html>

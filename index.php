@@ -4,18 +4,17 @@
 
 define('BASE_PATH', __DIR__);
 
+
 require BASE_PATH . '/vendor/autoload.php';
-
-use Marcio\Alucar\RouterHandler\RouterHandler;
-
-$router = new RouterHandler();
+session_start();
 require BASE_PATH . '/routes.php';
 
-$router->handle(
+use Marcio\Alucar\RouterHandler\Router;
+
+Router::dispatch(
     $_SERVER['REQUEST_METHOD'],
     parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)
 );
-
 
 
 
