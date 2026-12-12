@@ -4,12 +4,13 @@ namespace Marcio\Alucar\Controllers;
 
 use Marcio\Alucar\Models\Repositories\UsuarioRepository;
 
-class AuthController
+class AuthController extends Controller
 {
     public function loginForm(): void
     {
-        $erro = null;
-        require BASE_PATH . '/views/auth/login.php';
+        // $erro = null;
+        // require BASE_PATH . '/views/auth/login.php';
+        $this->view('auth/login', ['titulo' => 'Entrar - Alucar', 'erro' => null]);
     }
 
     public function login(): void
@@ -20,9 +21,12 @@ class AuthController
         $usuario = (new UsuarioRepository())->buscarPorEmail($email);
 
         if ($usuario === null || !password_verify($senha, $usuario->getSenha())) {
-            $erro = 'E-mail ou senha inválidos.';
-            require BASE_PATH . '/views/auth/login.php';
-            return;
+            // $erro = 'E-mail ou senha inválidos.';
+            // require BASE_PATH . '/views/auth/login.php';
+            $this->view('auth/login', ['título' => 'Entrar - Alucar',
+                                'erro'=>'Email ou senha inválidos.'
+                        ]);
+                        return;
         }
 
         session_regenerate_id(true);

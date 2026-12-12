@@ -35,7 +35,7 @@
 <body class="<?= htmlspecialchars($bodyClass ?? '') ?>">>
     <header class="topo">
         <a href="/" class="marca">
-            <img src="src/assets/img/alucar-logo.png" alt="Alucar - Aluguel de Carros">
+            <img src="/assets/img/alucar-logo.png" alt="Alucar - Aluguel de Carros">
         </a>
 
         <nav class="menu">
@@ -65,5 +65,6 @@
     <main>
         <?= $content ?>
     </main>
+    <?php require BASE_PATH . '/Views/layouts/footer.php'; ?>
 </>
 </html>

@@ -6,8 +6,8 @@ abstract class Controller
 {
     protected function view(string $view, array $dados = [], string $layout = 'header'): void
     {
-        $arquivo = BASE_PATH . '/views/' . $view . '.php';
-        $arquivoLayout = BASE_PATH . '/views/layouts/' . $layout . '.php';
+        $arquivo = BASE_PATH . '/Views/' . $view . '.php';
+        $arquivoLayout = BASE_PATH . '/Views/layouts/' . $layout . '.php';
 
         if (!is_file($arquivo) || !is_file($arquivoLayout)) {
             http_response_code(500);

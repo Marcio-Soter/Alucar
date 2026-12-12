@@ -1,10 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Entrar - Alucar</title>
-</head>
-<body>
+
     <h1>Entrar</h1>
 
     <?php if (!empty($erro)): ?>
@@ -21,8 +15,6 @@
             <input type="password" name="senha" required></label>
         </p>
         <button type="submit">Entrar</button>
+        <p><a href="/usuarios/create">Criar conta</a></p>
     </form>
 
-    <p><a href="/usuarios/create">Criar conta</a></p>
-</body>
-</html>
